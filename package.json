@@ -1,0 +1,77 @@
+{
+  "name": "docslab",
+  "version": "0.4.1",
+  "description": "interactive documentation",
+  "keywords": [
+    "docs",
+    "documentation",
+    "editor",
+    "hardware"
+  ],
+  "homepage": "https://docslab.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rerobots/docslab.git"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib/**/*.d.ts",
+    "lib/**/*.css",
+    "dist/index.all.js",
+    "yarn.lock"
+  ],
+  "scripts": {
+    "build": "webpack",
+    "build:release": "mkdir dist && webpack --mode production --env fullBundle && cp lib/index.all.js dist/ && webpack --mode production",
+    "pub": "test -f lib/index.js && yarn publish",
+    "clean": "rm -r -f lib dist",
+    "format": "bin/format.sh",
+    "format:check": "bin/format.sh check",
+    "lint": "yarn biome lint && tsc --noEmit",
+    "lint:fix": "yarn biome lint --write",
+    "test": "jest",
+    "test:end-to-end": "cypress run",
+    "start": "webpack serve --env fullBundle --env example"
+  },
+  "author": "rerobots, Inc. <q@rerobots.net>",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.15",
+    "@xterm/addon-attach": "^0.11.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "codemirror": "^6.0.2",
+    "rerobots": "^0.1.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.0.6",
+    "@pyodide/webpack-plugin": "^1.3.3",
+    "@types/jest": "^29.5.5",
+    "@types/jsdom": "^21.1.7",
+    "css-loader": "^6.8.1",
+    "cypress": "^13.3.0",
+    "html-webpack-plugin": "^5.5.3",
+    "jest": "^29.7.0",
+    "jsdom": "^26.0.0",
+    "mini-css-extract-plugin": "^2.7.6",
+    "pyodide": "^314.0.7",
+    "style-loader": "^3.3.4",
+    "ts-jest": "^29.1.1",
+    "ts-loader": "^9.4.4",
+    "typescript": "~5.4",
+    "webpack": "^5.88.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1",
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.0 || ^4.0.0"
+  }
+}
