@@ -1,0 +1,92 @@
+---
+name: docslab tests
+on:
+    push:
+    pull_request:
+jobs:
+    build-and-test:
+        name: Build and test
+        runs-on: ubuntu-24.04
+        strategy:
+            matrix:
+                node: ['22', '24', '26']
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                node-version: ${{ matrix.node }}
+                cache: yarn
+            - uses: actions/setup-python@v7
+              if: ${{ matrix.node == 24 }}
+              with:
+                  python-version: '3.12'
+                  cache: 'pip'
+            - name: Installation
+              run: yarn install --frozen-lockfile
+            - name: Integration installations
+              if: ${{ matrix.node == 24 }}
+              run: |
+                pushd integrations/sphinx
+                pip install .[test]
+                popd
+                pushd integrations/mkdocs
+                pip install .[test]
+                popd
+            - name: Lint
+              if: ${{ matrix.node == 24 }}
+              run: |
+                yarn format:check
+                yarn lint
+            - name: Test
+              run: yarn test
+            - name: Run end-to-end tests
+              uses: cypress-io/github-action@v7
+              with:
+                start: yarn start
+                wait-on: 'http://localhost:8080'
+
+    docs:
+        needs: [build-and-test]
+        name: Documentation examples
+        runs-on: ubuntu-24.04
+        if: github.ref == 'refs/heads/main'
+        env:
+          DOCSLAB_ANALYTICS_ID: ${{ secrets.DOCSLAB_ANALYTICS_ID }}
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                node-version: '24'
+                cache: yarn
+            - uses: actions/setup-python@v7
+              with:
+                  python-version: '3.12'
+                  cache: 'pip'
+            - run: rustup toolchain install stable --profile minimal
+            - uses: Swatinem/rust-cache@v2
+            - name: Install dependencies and build examples
+              run: |
+                cd doc
+                pip install -r requirements.txt -r devel-requirements.txt
+                bin/build-examples.sh
+                cd ..
+            - name: Build docs
+              run: |
+                cd doc
+                sphinx-build . build
+                mv build ../new-docs
+                cd ..
+            - name: Push to GitHub Pages branch
+              run: |
+                PAGES_BRANCH="github_pages"
+                git config --global user.name 'GitHub Actions'
+                git config --global user.email '<>'
+                git fetch origin $PAGES_BRANCH
+                git checkout -b $PAGES_BRANCH
+                echo -n 'docslab.org' > new-docs/CNAME
+                rm -rf docs
+                mv new-docs docs
+                touch docs/.nojekyll
+                git add -f docs
+                git commit -m 'GitHub Pages: built documentation'
+                git push -f origin $PAGES_BRANCH

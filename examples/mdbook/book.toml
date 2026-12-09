@@ -1,0 +1,10 @@
+[book]
+authors = ["rerobots, Inc."]
+language = "en"
+src = "src"
+title = "Docslab Examples"
+
+[preprocessor.docslab]
+
+[output.html]
+additional-js = ["docslabl.js"]

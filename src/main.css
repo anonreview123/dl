@@ -1,0 +1,204 @@
+.docslabMoreInfo {
+    text-align: right;
+    display: flex;
+    flex-flow: column;
+    justify-content: end;
+    align-items: flex-end;
+}
+
+.docslabPowered {
+    font-size: 10pt;
+    color: #999;
+    display: flex;
+    align-items: end;
+}
+
+.docslab button {
+    height: 2em;
+    flex: 1 1 auto;
+    max-width: 12em;
+}
+
+.docslabPowered a {
+    color: #999;
+    padding-left: 0.3vw;
+}
+
+.docslabRepo {
+    color: #999;
+    font-size: 10pt;
+}
+
+.docslabStatus {
+    padding-left: 0.4vw;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    min-width: 5vw;
+}
+
+.docslabEditor {
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.docslabEditor .cm-editor {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.docslabPanel {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+}
+
+.docslab {
+    width: 100%;
+    border: 1px solid #999;
+    border-radius: 3px;
+}
+
+.docslab.dl-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    background-color: Canvas;
+    color: CanvasText;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "editor editor"
+        "panel panel";
+}
+
+.docslab.dl-fullscreen:has(> .dl-terminalContainer) {
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+        "editor editor"
+        "panel panel"
+        "terminal camera";
+}
+
+.docslab.dl-fullscreen .docslabEditor {
+    grid-area: editor;
+    width: auto;
+    height: auto;
+    min-height: 0;
+}
+
+.docslab.dl-fullscreen .docslabPanel {
+    grid-area: panel;
+}
+
+.docslab.dl-fullscreen .dl-terminalContainer {
+    grid-area: terminal;
+    width: auto;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.docslab.dl-fullscreen .dl-cameraImg {
+    grid-area: camera;
+    align-self: center;
+    width: auto;
+    max-width: 40vw;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.docslab.dl-tabs {
+    display: flex;
+    flex-direction: column;
+}
+
+.docslab.dl-tabs > .docslabEditor,
+.docslab.dl-tabs > .dl-terminalContainer,
+.docslab.dl-tabs > .dl-cameraImg {
+    order: 1;
+}
+
+.docslab.dl-tabs > .docslabPanel {
+    order: 2;
+}
+
+.docslab.dl-tabs > .dl-cameraImg {
+    align-self: center;
+    max-width: 100%;
+}
+
+.docslab.dl-tabs:not([data-dl-active-tab="editor"]) > .docslabEditor,
+.docslab.dl-tabs:not([data-dl-active-tab="terminal"]) > .dl-terminalContainer,
+.docslab.dl-tabs:not([data-dl-active-tab="camera"]) > .dl-cameraImg {
+    display: none;
+}
+
+.docslab.dl-tabs > .dl-tabBar {
+    order: 0;
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 2px;
+    border-bottom: 1px solid #999;
+}
+
+.docslab .dl-tab {
+    flex: 0 0 auto;
+    max-width: none;
+    margin-bottom: -1px;
+    padding: 0 1em;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.docslab .dl-tab[aria-selected="true"] {
+    border-bottom-color: currentColor;
+    font-weight: bold;
+}
+
+.docslab .dl-tab:disabled {
+    color: GrayText;
+    cursor: default;
+}
+
+.docslab.dl-tabs.dl-fullscreen,
+.docslab.dl-tabs.dl-fullscreen:has(> .dl-terminalContainer) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        "tabs"
+        "content"
+        "panel";
+}
+
+.docslab.dl-tabs.dl-fullscreen > .dl-tabBar {
+    grid-area: tabs;
+}
+
+.docslab.dl-tabs.dl-fullscreen > .docslabEditor,
+.docslab.dl-tabs.dl-fullscreen > .dl-terminalContainer,
+.docslab.dl-tabs.dl-fullscreen > .dl-cameraImg {
+    grid-area: content;
+}
+
+.docslab.dl-tabs.dl-fullscreen > .dl-cameraImg {
+    justify-self: center;
+    align-self: center;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+}
